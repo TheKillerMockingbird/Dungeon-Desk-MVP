@@ -2,7 +2,7 @@
 
 A React single-page application that provides quick reference for Dungeons & Dragons 5th Edition monsters, spells, and equipment using the official SRD data.
 
-**Live Demo:** _[add your Vercel URL here after deployment]_
+**Live Demo:** https://dungeon-desk-mvp.vercel.app/
 
 ## Features
 
