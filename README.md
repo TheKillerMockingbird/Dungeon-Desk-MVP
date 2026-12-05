@@ -1,16 +1,18 @@
 # Dungeon Desk
 
-A React single-page application that provides quick reference for Dungeons & Dragons 5th Edition monsters, spells, and equipment using the official SRD data.
+A React single-page application for quick reference of Dungeons & Dragons 5th Edition monsters, spells, and equipment, powered by the official SRD API.
 
 **Live Demo:** https://dungeon-desk-mvp.vercel.app/
 
+
 ## Features
 
-- Browse official SRD **Monsters**, **Spells**, and **Equipment**
-- Dynamic detail pages for each item
-- Responsive design (works on mobile and desktop)
-- Favorites system using React Context + localStorage
-- Loading and error states for API requests
+- Browse official SRD Monsters, Spells, and Equipment
+- Dynamic detail pages for every item
+- Favorites system (React Context + localStorage) — works across monsters, spells, and equipment
+- Responsive design
+- Loading and error states with retry support
+- 404 Not Found page
 - Clean component architecture
 
 ## Tech Stack
@@ -25,8 +27,7 @@ A React single-page application that provides quick reference for Dungeons & Dra
 ## Getting Started
 
 ### Prerequisites
-
-- Node.js 18+ 
+- Node.js 18 or higher
 - npm
 
 ### Installation
@@ -36,34 +37,73 @@ git clone https://github.com/TheKillerMockingbird/Dungeon-Desk-MVP.git
 cd Dungeon-Desk-MVP
 npm install
 
-# Run locally
-Bash
+
+### Run Locally
+bash
 npm run dev
-Run tests
-Bash
+
+### Run Tests
+bash
 npm run test:run
 
-# API
-This project uses the free [D&D 5e SRD API](https://www.dnd5eapi.co/):
+### Project Structure
+Text
+src/
+├── components/     # Reusable UI components (Layout, Navbar, LoadingSpinner, ErrorMessage)
+├── pages/          # Route-level pages (Home, lists, details, NotFound)
+├── context/        # React Context (FavoritesContext)
+├── services/       # API service layer (dnd5eapi.co)
+└── ...
+
+### Routes
+Route	Description
+/	Home
+/monsters	Monsters list
+/monsters/:index	Monster detail
+/spells	Spells list
+/spells/:index	Spell detail
+/equipment	Equipment list
+/equipment/:index	Equipment detail
+*	404 Not Found
+
+### API
+Uses the free [D&D 5e SRD API](https://www.dnd5eapi.co/):
 
 Base URL: https://www.dnd5eapi.co/api
 No API key required
-Design Patterns Used
-React Context + Custom Hook (useFavorites) for global state
-Clear separation between UI components, pages, and API services
-Container/presentational style where appropriate
+Endpoints used: /monsters, /spells, /equipment (+ detail by index)
 
-## Known Limitations (MVP)
- Favorites can be toggled but there is not yet a dedicated Favorites page
- No user authentication
- No search/filtering yet
+### Design Patterns
+React Context + Custom Hook (useFavorites) for global favorites state
+Clear separation of concerns: UI components, pages, services, and context
+Container-style data fetching inside page components with presentational child components
 
-## Future Plans
- Full Favorites page
- Campaign notes
- Search and filtering
- User accounts (later sprint)
+### Testing
+Basic unit tests are included for:
 
+LoadingSpinner component
+FavoritesContext (add/remove/toggle behavior)
+Run tests with:
+
+bash
+npm run test:run
+
+### Deployment
+The application is deployed on Vercel.
+Pushing to the main branch triggers a new production deployment.
+
+Known Limitations (Current Version)
+No user authentication yet
+No dedicated Favorites page (favorites can be toggled and counted)
+Limited test coverage (being expanded)
+No search/filtering on list pages yet
+
+Future Plans
+Full Favorites page
+User authentication + protected routes
+Search and filtering
+Expanded test coverage + CI/CD
+Campaign notes feature
 
 Author
 Judah Olson
