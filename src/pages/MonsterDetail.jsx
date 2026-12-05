@@ -24,7 +24,7 @@ function MonsterDetail() {
   }, [index]);
 
   if (loading) return <LoadingSpinner />;
-  if (error) return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
   if (!monster) return null;
 
   return (

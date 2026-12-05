@@ -4,12 +4,14 @@ import { getSpell } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import styles from './SpellDetail.module.css';
+import { useFavorites } from '../context/FavoritesContext';
 
 function SpellDetail() {
   const { index } = useParams();
   const [spell, setSpell] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   useEffect(() => {
     setLoading(true);
@@ -22,7 +24,7 @@ function SpellDetail() {
   }, [index]);
 
   if (loading) return <LoadingSpinner />;
-  if (error) return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
   if (!spell) return null;
 
   return (
@@ -37,6 +39,18 @@ function SpellDetail() {
           Level {spell.level} {spell.school?.name}
         </p>
       </header>
+
+      <button
+        onClick={() =>
+          toggleFavorite({
+            index: spell.index,
+            name: spell.name,
+            type: 'spell',
+          })
+        }
+        className={styles.favoriteBtn}>
+        {isFavorite(spell.index, 'spell') ? '★ Favorited' : '☆ Add to Favorites'}
+      </button>
 
       <section className={styles.info}>
         <div><strong>Casting Time</strong> {spell.casting_time}</div>

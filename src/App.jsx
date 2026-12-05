@@ -8,6 +8,7 @@ import SpellsList from './pages/SpellsList';
 import SpellDetail from './pages/SpellDetail';
 import EquipmentList from './pages/EquipmentList';
 import EquipmentDetail from './pages/EquipmentDetail';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
             <Route path="spells/:index" element={<SpellDetail />} />
             <Route path="equipment" element={<EquipmentList />} />
             <Route path="equipment/:index" element={<EquipmentDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -1,0 +1,25 @@
+.page {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.page h1 {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  color: #38bdf8;
+}
+
+.page p {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.link {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

@@ -4,12 +4,14 @@ import { getEquipmentItem } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import styles from './EquipmentDetail.module.css';
+import { useFavorites } from '../context/FavoritesContext';
 
 function EquipmentDetail() {
   const { index } = useParams();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   useEffect(() => {
     setLoading(true);
@@ -22,7 +24,7 @@ function EquipmentDetail() {
   }, [index]);
 
   if (loading) return <LoadingSpinner />;
-  if (error) return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
   if (!item) return null;
 
   return (
@@ -37,6 +39,19 @@ function EquipmentDetail() {
           <p className={styles.meta}>{item.equipment_category.name}</p>
         )}
       </header>
+
+      <button
+        onClick={() =>
+          toggleFavorite({
+            index: spell.index,
+            name: spell.name,
+            type: 'spell',
+          })
+        }
+        className={styles.favoriteBtn}>
+
+  {isFavorite(spell.index, 'spell') ? '★ Favorited' : '☆ Add to Favorites'}
+</button>
 
       <section className={styles.info}>
         {item.cost && (
