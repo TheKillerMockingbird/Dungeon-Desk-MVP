@@ -43,14 +43,14 @@ function EquipmentDetail() {
       <button
         onClick={() =>
           toggleFavorite({
-            index: spell.index,
-            name: spell.name,
-            type: 'spell',
+            index: item.index,
+            name: item.name,
+            type: 'item',
           })
         }
         className={styles.favoriteBtn}>
 
-  {isFavorite(spell.index, 'spell') ? '★ Favorited' : '☆ Add to Favorites'}
+  {isFavorite(item.index, 'item') ? '★ Favorited' : '☆ Add to Favorites'}
 </button>
 
       <section className={styles.info}>

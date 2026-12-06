@@ -47,6 +47,9 @@ function Navbar() {
         {isAuthenticated ? (
           <>
             <span className={styles.username}>Hi, {user.username}</span>
+             <Link to="/profile" className={styles.authLink}>
+              Profile
+            </Link>
             <button onClick={logout} className={styles.logoutBtn}>
               Log Out
             </button>
@@ -59,7 +62,7 @@ function Navbar() {
             <Link to="/register" className={styles.authLink}>
               Register
             </Link>
-          </>
+            </>
         )}
       </div>
     </nav>
