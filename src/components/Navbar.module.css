@@ -1,64 +1,53 @@
-.navbar {
+.favCount {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: #38bdf8;
+}
+
+.authSection {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
-  background-color: #1e293b;
-  border-bottom: 1px solid #334155;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  gap: 0.85rem;
 }
 
-.logo a {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.navLinks {
-  display: flex;
-  gap: 1.5rem;
-  list-style: none;
-}
-
-.navLinks a {
+.username {
   color: #94a3b8;
-  font-weight: 500;
-  transition: color 0.2s;
+  font-size: 0.95rem;
 }
 
-.navLinks a:hover {
+.logoutBtn {
+  background: none;
+  border: 1px solid #475569;
   color: #e2e8f0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
 }
 
-.active {
-  color: #38bdf8 !important;
+.logoutBtn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
 }
 
-@media (max-width: 600px) {
+.authLink {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.authLink:hover {
+  color: #38bdf8;
+}
+
+/* Mobile adjustment */
+@media (max-width: 700px) {
   .navbar {
     flex-direction: column;
     gap: 0.75rem;
+    align-items: flex-start;
   }
 
-  .navLinks {
-    gap: 1rem;
+  .authSection {
+    width: 100%;
+    justify-content: flex-end;
   }
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.favCount {
-  font-size: 0.9rem;
-  color: #fbbf24;
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-weight: 600;
 }

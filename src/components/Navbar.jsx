@@ -1,8 +1,10 @@
-import { NavLink } from 'react-router-dom';
-import styles from './Navbar.module.css';
+import { NavLink, Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
+import styles from './Navbar.module.css';
 
 function Navbar() {
+  const { user, isAuthenticated, logout } = useAuth();
   const { favorites } = useFavorites();
 
   return (
@@ -40,6 +42,26 @@ function Navbar() {
           </NavLink>
         </li>
       </ul>
+
+      <div className={styles.authSection}>
+        {isAuthenticated ? (
+          <>
+            <span className={styles.username}>Hi, {user.username}</span>
+            <button onClick={logout} className={styles.logoutBtn}>
+              Log Out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" className={styles.authLink}>
+              Log In
+            </Link>
+            <Link to="/register" className={styles.authLink}>
+              Register
+            </Link>
+          </>
+        )}
+      </div>
     </nav>
   );
 }

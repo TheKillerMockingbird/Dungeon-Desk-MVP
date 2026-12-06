@@ -1,0 +1,37 @@
+.page {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.page h1 {
+  margin-bottom: 1.25rem;
+}
+
+.card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.card p {
+  margin-bottom: 0.75rem;
+}
+
+.note {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem !important;
+}
+
+.logoutBtn {
+  padding: 0.5rem 1rem;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: none;
+  border-radius: 6px;
+}
+
+.logoutBtn:hover {
+  background-color: #475569;
+}

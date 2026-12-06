@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { FavoritesProvider } from './context/FavoritesContext';
+import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import MonstersList from './pages/MonstersList';
@@ -8,26 +9,35 @@ import SpellsList from './pages/SpellsList';
 import SpellDetail from './pages/SpellDetail';
 import EquipmentList from './pages/EquipmentList';
 import EquipmentDetail from './pages/EquipmentDetail';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import NotFound from './pages/NotFound';
+import Profile from './pages/Profile';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   return (
-    <FavoritesProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="monsters" element={<MonstersList />} />
-            <Route path="monsters/:index" element={<MonsterDetail />} />
-            <Route path="spells" element={<SpellsList />} />
-            <Route path="spells/:index" element={<SpellDetail />} />
-            <Route path="equipment" element={<EquipmentList />} />
-            <Route path="equipment/:index" element={<EquipmentDetail />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </FavoritesProvider>
+    <AuthProvider>
+      <FavoritesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="monsters" element={<MonstersList />} />
+              <Route path="monsters/:index" element={<MonsterDetail />} />
+              <Route path="spells" element={<SpellsList />} />
+              <Route path="spells/:index" element={<SpellDetail />} />
+              <Route path="equipment" element={<EquipmentList />} />
+              <Route path="equipment/:index" element={<EquipmentDetail />} />
+              <Route path="login" element={<Login />} />
+              <Route path="register" element={<Register />} />
+              <Route path="*" element={<NotFound />} />
+              <Route path="profile" element={<ProtectedRoute> <Profile /> </ProtectedRoute>}/>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </FavoritesProvider>
+    </AuthProvider>
   );
 }
 
