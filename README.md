@@ -112,7 +112,7 @@ Execute the automated test suite:
 npm run test:run
 ```
 
-The project currently includes **143 passing automated tests across 11 test files**, covering components, context providers, pages, and API services.
+The project currently includes **165 passing automated tests across 13 test files**, covering components, context providers, pages, and API services.
 
 ### Build for Production
 
