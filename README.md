@@ -4,6 +4,8 @@ Dungeon Desk is a React single-page application that provides a convenient refer
 
 **Live Demo:** https://dungeon-desk-mvp.vercel.app/
 
+**GitHub Repository:** https://github.com/TheKillerMockingbird/Dungeon-Desk-MVP
+
 ## Features
 
 ### D&D Reference Library
@@ -25,6 +27,12 @@ Dungeon Desk is a React single-page application that provides a convenient refer
 - Automatic note saving after 600 milliseconds of inactivity.
 - Campaigns and notes persist using localStorage.
 
+### User Authentication
+- User registration and login using Supabase Authentication.
+- Persistent authentication sessions.
+- Protected profile route.
+- Logout functionality.
+
 ### General
 - Responsive design.
 - Client-side routing with React Router.
@@ -37,18 +45,20 @@ Dungeon Desk is a React single-page application that provides a convenient refer
 - **Vite 8** - Development server and build tooling
 - **React Router 7** - Client-side routing
 - **React Context API** - Shared application state
+- **Supabase Auth** - User registration and authentication
 - **localStorage** - Persistent favorites, campaigns, and notes
 - **CSS Modules** - Component-scoped styling
 - **Vitest 5** - Automated testing
 - **React Testing Library** - Component and interaction testing
 - **Oxlint** - Code linting
-- **Vercel** - Deployment
+- **GitHub Actions** - Continuous integration and deployment automation
+- **Vercel** - Production hosting and deployment
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - npm
 - Git
 
@@ -66,6 +76,23 @@ Install dependencies:
 ```bash
 npm install
 ```
+
+### Environment Variables
+
+Dungeon Desk uses Supabase for user authentication.
+
+Create a `.env.local` file in the project root, alongside `package.json`, and configure the following variables:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Replace the placeholder values with the URL and publishable key from your Supabase project.
+
+These variables are required for authentication functionality.
+
+Do not commit `.env.local` or expose Supabase secret/service-role keys in frontend environment variables.
 
 ### Run Locally
 
@@ -86,6 +113,22 @@ npm run test:run
 ```
 
 The project currently includes **143 passing automated tests across 11 test files**, covering components, context providers, pages, and API services.
+
+### Build for Production
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+### Linting
+
+Run Oxlint to check the codebase for potential issues:
+
+```bash
+npm run lint
+```
 
 ## Project Structure
 
@@ -121,6 +164,9 @@ src/
 | `/campaigns` | Campaign library |
 | `/campaigns/:campaignId` | Campaign notebook |
 | `/campaigns/:campaignId/notes/:noteId` | Create and edit campaign notes |
+| `/login` | User login |
+| `/register` | User registration |
+| `/profile` | Protected user profile |
 | `*` | 404 Not Found |
 
 ## API
@@ -131,41 +177,84 @@ Dungeon Desk uses the free [D&D 5e SRD API](https://www.dnd5eapi.co/).
 - **Authentication:** No API key required.
 - **Endpoints:** Monsters, spells, equipment, and individual entries by index.
 
-## Design Patterns
+## Design Patterns and Architecture
 
-- **Context API and custom hooks:** Shared state management through `FavoritesContext` and `CampaignsContext`.
-- **Separation of concerns:** UI components, route-level pages, context providers, and API services are organized independently.
-- **Reusable components:** Shared interface elements reduce duplication.
-- **Persistent client-side state:** localStorage keeps favorites, campaigns, and notes available between browser sessions.
-- **Debounced auto-save:** Campaign notes automatically save after the user stops typing.
+- **Provider Pattern:** React Context providers (`AuthContext`, `FavoritesContext`, and `CampaignsContext`) make shared application state available throughout the component tree without excessive prop drilling.
+- **Service Layer Pattern:** API requests are centralized in `src/services/api.js`, separating external data access from UI components.
+- **Reusable Components:** Shared interface elements reduce duplication and improve maintainability.
+- **Persistent Client-Side State:** localStorage keeps favorites, campaigns, and notes available between browser sessions.
+- **Debounced Auto-Save:** Campaign notes automatically save after the user stops typing, reducing unnecessary storage operations.
 
-## Current Limitations
+## CI/CD Pipeline
 
-- No user authentication or protected routes.
-- Favorites, campaigns, and notes are stored locally in the browser and are not synchronized across devices.
-- Campaign data is not shared between users.
+Dungeon Desk uses **GitHub Actions** for continuous integration and continuous deployment (CI/CD), with Vercel as the production hosting platform.
 
-### Build for Production
+The workflow is configured in:
 
-Create an optimized production build:
-
-```bash
-npm run build
+```text
+.github/workflows/ci.yml
 ```
 
-### Linting
+### Continuous Integration
 
-Run Oxlint to check the codebase for potential issues:
+The workflow automatically runs when:
+- Code is pushed to the `main` branch.
+- A pull request targets the `main` branch.
 
-```bash
-npm run lint
-```
+The automated testing and build process includes:
+
+1. Checking out the repository.
+2. Setting up Node.js 22.
+3. Installing dependencies using `npm ci`.
+4. Running the automated test suite using `npm run test:run`.
+5. Creating a production build using `npm run build`.
+
+Pull requests are tested and built without triggering a production deployment.
+
+### Continuous Deployment
+
+When changes are pushed to `main`, GitHub Actions proceeds to the deployment stage after the tests and production build succeed.
+
+The workflow:
+1. Installs the Vercel CLI.
+2. Links the repository workflow to the existing Vercel project using its project and organization identifiers.
+3. Authenticates using a securely stored Vercel deployment token.
+4. Deploys the production application using the Vercel CLI.
+
+### GitHub Secrets
+
+The deployment workflow uses the following GitHub repository secrets:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+These credentials are stored in the repository's **Settings → Secrets and variables → Actions** section. They are accessed by GitHub Actions at runtime rather than being hardcoded into the repository.
+
+### Benefits of Automation
+
+The CI/CD pipeline improves the development workflow by:
+
+- Automatically identifying test failures before changes are considered ready.
+- Ensuring the application builds successfully before deployment.
+- Reducing manual deployment steps.
+- Keeping the production application updated when changes reach `main`.
+- Protecting deployment credentials through encrypted repository secrets.
+- Improving consistency and reliability between development and production.
 
 ## Deployment
 
-The application is deployed on Vercel.
+The application is hosted on Vercel:
 
-Pushing changes to the main branch triggers a new production deployment.
+https://dungeon-desk-mvp.vercel.app/
+
+Production deployment is automated through GitHub Actions. Changes pushed to the `main` branch trigger the CI/CD workflow, and successful tests and builds are followed by a production deployment to Vercel.
+
+## Current Limitations
+
+- Favorites, campaigns, and notes are stored locally in the browser and are not synchronized across devices or user accounts.
+- Campaign data is not shared between users.
+- Authentication is implemented through Supabase, but application favorites and campaign data are not stored in a cloud database.
 
 ## Author
 
