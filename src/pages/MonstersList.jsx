@@ -27,7 +27,9 @@ function MonstersList() {
 
     getMonsters(challengeRating)
       .then((data) => {
-        setMonsters(data.results || []);
+        setMonsters(
+  Array.isArray(data.results) ? data.results : []
+);
       })
       .catch((err) => {
         setError(err.message || 'Failed to load monsters');

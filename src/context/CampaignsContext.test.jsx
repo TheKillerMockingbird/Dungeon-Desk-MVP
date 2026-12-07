@@ -22,6 +22,7 @@ function TestComponent() {
       <p data-testid="note-count">{campaign?.notes.length || 0}</p>
       <p data-testid="note-title">{note?.title || 'none'}</p>
       <p data-testid="note-content">{note?.content || 'none'}</p>
+      <p data-testid="note-id">{note?.id || 'none'}</p>
 
       <button onClick={() => createCampaign('Test Campaign')}>
         Create Campaign
@@ -41,6 +42,18 @@ function TestComponent() {
       >
         Update Note
       </button>
+
+      <button
+  onClick={() =>
+    updateNote(campaign.id, note.id, {
+      title: 'Safe Updated Title',
+      id: 'changed-id',
+      createdAt: 'unexpected-value',
+    })
+  }
+>
+  Update Note With Extra Properties
+</button>
 
       <button onClick={() => deleteNote(campaign.id, note.id)}>
         Delete Note
@@ -202,5 +215,110 @@ describe('CampaignsContext', () => {
     expect(screen.getByTestId('campaign-name')).toHaveTextContent(
       'Test Campaign'
     );
+  });
+
+    it('handles malformed JSON in localStorage', () => {
+    localStorage.setItem(
+      'dungeon-desk-campaigns',
+      '{invalid json'
+    );
+
+    render(
+      <CampaignsProvider>
+        <TestComponent />
+      </CampaignsProvider>
+    );
+
+    expect(screen.getByTestId('campaign-count')).toHaveTextContent('0');
+  });
+
+  it('rejects non-array data in localStorage', () => {
+    localStorage.setItem(
+      'dungeon-desk-campaigns',
+      JSON.stringify({ name: 'Not an array' })
+    );
+
+    render(
+      <CampaignsProvider>
+        <TestComponent />
+      </CampaignsProvider>
+    );
+
+    expect(screen.getByTestId('campaign-count')).toHaveTextContent('0');
+  });
+
+  it('filters out invalid campaigns and notes', () => {
+    localStorage.setItem(
+      'dungeon-desk-campaigns',
+      JSON.stringify([
+        {
+          id: 'valid-campaign',
+          name: 'Valid Campaign',
+          createdAt: new Date().toISOString(),
+          notes: [
+            {
+              id: 'valid-note',
+              title: 'Valid Note',
+              content: 'Some campaign notes',
+              updatedAt: new Date().toISOString(),
+            },
+            {
+              id: 'invalid-note',
+              title: 123,
+              content: 'Invalid title',
+              updatedAt: new Date().toISOString(),
+            },
+          ],
+        },
+        {
+          id: 'invalid-campaign',
+          name: 'Invalid Campaign',
+          createdAt: new Date().toISOString(),
+          notes: 'This should be an array',
+        },
+      ])
+    );
+
+    render(
+      <CampaignsProvider>
+        <TestComponent />
+      </CampaignsProvider>
+    );
+
+    expect(screen.getByTestId('campaign-count')).toHaveTextContent('1');
+    expect(screen.getByTestId('campaign-name')).toHaveTextContent(
+      'Valid Campaign'
+    );
+    expect(screen.getByTestId('note-count')).toHaveTextContent('1');
+    expect(screen.getByTestId('note-title')).toHaveTextContent('Valid Note');
+  });
+
+  it('does not allow note updates to overwrite other properties', () => {
+    render(
+      <CampaignsProvider>
+        <TestComponent />
+      </CampaignsProvider>
+    );
+
+    act(() => {
+      screen.getByText('Create Campaign').click();
+    });
+
+    act(() => {
+      screen.getByText('Add Note').click();
+    });
+
+    const originalNoteId = screen.getByTestId('note-id').textContent;
+
+    act(() => {
+      screen.getByText('Update Note With Extra Properties').click();
+    });
+
+    expect(screen.getByTestId('note-title')).toHaveTextContent(
+      'Safe Updated Title'
+    );
+
+    expect(screen.getByTestId('note-id')).toHaveTextContent(originalNoteId);
+    expect(screen.getByTestId('note-id')).not.toHaveTextContent('changed-id');
   });
 });

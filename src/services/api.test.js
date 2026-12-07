@@ -28,13 +28,22 @@ describe('API service', () => {
     });
   }
 
+  function expectFetchWithTimeout(url) {
+    expect(fetch).toHaveBeenCalledWith(
+      url,
+      expect.objectContaining({
+        signal: expect.any(AbortSignal),
+      })
+    );
+  }
+
   it('fetches the monster list', async () => {
     const mockData = { results: [{ index: 'goblin', name: 'Goblin' }] };
     mockSuccessfulResponse(mockData);
 
     const result = await getMonsters();
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/monsters`);
+    expectFetchWithTimeout(`${BASE_URL}/monsters`);
     expect(result).toEqual(mockData);
   });
 
@@ -43,7 +52,7 @@ describe('API service', () => {
 
     await getMonsters('5');
 
-    expect(fetch).toHaveBeenCalledWith(
+    expectFetchWithTimeout(
       `${BASE_URL}/monsters?challenge_rating=5`
     );
   });
@@ -53,7 +62,7 @@ describe('API service', () => {
 
     await getMonsters('0.5');
 
-    expect(fetch).toHaveBeenCalledWith(
+    expectFetchWithTimeout(
       `${BASE_URL}/monsters?challenge_rating=0.5`
     );
   });
@@ -63,7 +72,7 @@ describe('API service', () => {
 
     await getMonsters('test value');
 
-    expect(fetch).toHaveBeenCalledWith(
+    expectFetchWithTimeout(
       `${BASE_URL}/monsters?challenge_rating=test%20value`
     );
   });
@@ -74,7 +83,7 @@ describe('API service', () => {
 
     const result = await getSpells();
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/spells`);
+    expectFetchWithTimeout(`${BASE_URL}/spells`);
     expect(result).toEqual(mockData);
   });
 
@@ -84,7 +93,7 @@ describe('API service', () => {
 
     const result = await getEquipment();
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/equipment`);
+    expectFetchWithTimeout(`${BASE_URL}/equipment`);
     expect(result).toEqual(mockData);
   });
 
@@ -94,7 +103,7 @@ describe('API service', () => {
 
     const result = await getMonster('goblin');
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/monsters/goblin`);
+    expectFetchWithTimeout(`${BASE_URL}/monsters/goblin`);
     expect(result).toEqual(mockData);
   });
 
@@ -104,7 +113,7 @@ describe('API service', () => {
 
     const result = await getSpell('fireball');
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/spells/fireball`);
+    expectFetchWithTimeout(`${BASE_URL}/spells/fireball`);
     expect(result).toEqual(mockData);
   });
 
@@ -114,7 +123,7 @@ describe('API service', () => {
 
     const result = await getEquipmentItem('longsword');
 
-    expect(fetch).toHaveBeenCalledWith(`${BASE_URL}/equipment/longsword`);
+    expectFetchWithTimeout(`${BASE_URL}/equipment/longsword`);
     expect(result).toEqual(mockData);
   });
 
