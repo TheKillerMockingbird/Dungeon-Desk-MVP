@@ -1,3 +1,4 @@
+
 .page {
   display: flex;
   flex-direction: column;
@@ -11,6 +12,40 @@
 
 .header p {
   color: #94a3b8;
+}
+
+.searchContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+}
+
+.searchContainer label {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: #f1f5f9;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.searchInput::placeholder {
+  color: #64748b;
+}
+
+.searchInput:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgb(56 189 248 / 15%);
 }
 
 .list {
@@ -32,4 +67,51 @@
 .item:hover {
   border-color: #38bdf8;
   background-color: #273549;
+}
+
+.emptyMessage {
+  color: #94a3b8;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.filterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 200px;
+}
+
+.filterContainer label {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.filterSelect {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: #f1f5f9;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.filterSelect:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgb(56 189 248 / 15%);
 }

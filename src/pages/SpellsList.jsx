@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getSpells } from '../services/api';
@@ -9,6 +10,7 @@ function SpellsList() {
   const [spells, setSpells] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
 
   const loadSpells = () => {
     setLoading(true);
@@ -30,6 +32,10 @@ function SpellsList() {
     loadSpells();
   }, []);
 
+  const filteredSpells = spells.filter((spell) =>
+    spell.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
+
   if (loading) return <LoadingSpinner />;
   if (error) return <ErrorMessage message={error} onRetry={loadSpells} />;
 
@@ -37,18 +43,41 @@ function SpellsList() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1>Spells</h1>
-        <p>{spells.length} spells from the SRD</p>
+        <p>
+          Showing {filteredSpells.length} of {spells.length} spells from the SRD
+        </p>
       </header>
 
-      <ul className={styles.list}>
-        {spells.map((spell) => (
-          <li key={spell.index}>
-            <Link to={`/spells/${spell.index}`} className={styles.item}>
-              {spell.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.searchContainer}>
+        <label htmlFor="spell-search">Search spells by name</label>
+        <input
+          id="spell-search"
+          type="search"
+          placeholder="Try Fireball, Magic Missile, Shield..."
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          className={styles.searchInput}
+        />
+      </div>
+
+      {filteredSpells.length > 0 ? (
+        <ul className={styles.list}>
+          {filteredSpells.map((spell) => (
+            <li key={spell.index}>
+              <Link
+                to={`/spells/${spell.index}`}
+                className={styles.item}
+              >
+                {spell.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={styles.emptyMessage}>
+          No spells found matching "{searchTerm}".
+        </p>
+      )}
     </div>
   );
 }

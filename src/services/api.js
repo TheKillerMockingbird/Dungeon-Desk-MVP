@@ -10,8 +10,12 @@ async function fetchFromApi(endpoint) {
   return response.json();
 }
 
-export function getMonsters() {
-  return fetchFromApi('/monsters');
+export function getMonsters(challengeRating = '') {
+  const query = challengeRating !== ''
+    ? `?challenge_rating=${encodeURIComponent(challengeRating)}`
+    : '';
+
+  return fetchFromApi(`/monsters${query}`);
 }
 
 export function getSpells() {

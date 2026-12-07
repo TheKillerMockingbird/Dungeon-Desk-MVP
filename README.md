@@ -1,109 +1,172 @@
 # Dungeon Desk
 
-A React single-page application for quick reference of Dungeons & Dragons 5th Edition monsters, spells, and equipment, powered by the official SRD API.
+Dungeon Desk is a React single-page application that provides a convenient reference for Dungeons & Dragons 5th Edition content. Browse monsters, spells, and equipment using the D&D 5e SRD API, save your favorite entries, and organize your tabletop adventures with personal campaigns and notes.
 
 **Live Demo:** https://dungeon-desk-mvp.vercel.app/
 
-
 ## Features
 
-- Browse official SRD Monsters, Spells, and Equipment
-- Dynamic detail pages for every item
-- Favorites system (React Context + localStorage) — works across monsters, spells, and equipment
-- Responsive design
-- Loading and error states with retry support
-- 404 Not Found page
-- Clean component architecture
+### D&D Reference Library
+- Browse official SRD monsters, spells, and equipment.
+- View dedicated detail pages for individual entries.
+- Search and filter list pages to quickly find specific content.
+- Loading and error states with retry support.
+
+### Favorites
+- Save favorite monsters, spells, and equipment.
+- Dedicated Favorites page for viewing saved entries.
+- Favorites persist between sessions using localStorage.
+- Manage favorites across all supported content categories.
+
+### Campaign Manager
+- Create and manage personal campaigns.
+- View individual campaign notebooks.
+- Create, edit, and delete campaign notes.
+- Automatic note saving after 600 milliseconds of inactivity.
+- Campaigns and notes persist using localStorage.
+
+### General
+- Responsive design.
+- Client-side routing with React Router.
+- Custom 404 Not Found page.
+- Reusable components and modular styling.
 
 ## Tech Stack
 
-- React 18 + Vite
-- React Router v6
-- React Context API
-- CSS Modules
-- Vitest + React Testing Library
-- Deployed on Vercel
+- **React 19** - UI development
+- **Vite 8** - Development server and build tooling
+- **React Router 7** - Client-side routing
+- **React Context API** - Shared application state
+- **localStorage** - Persistent favorites, campaigns, and notes
+- **CSS Modules** - Component-scoped styling
+- **Vitest 5** - Automated testing
+- **React Testing Library** - Component and interaction testing
+- **Oxlint** - Code linting
+- **Vercel** - Deployment
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 18 or higher
 - npm
+- Git
 
 ### Installation
 
-bash
+Clone the repository:
+
+```bash
 git clone https://github.com/TheKillerMockingbird/Dungeon-Desk-MVP.git
 cd Dungeon-Desk-MVP
-npm install
+```
 
+Install dependencies:
+
+```bash
+npm install
+```
 
 ### Run Locally
-bash
+
+Start the Vite development server:
+
+```bash
 npm run dev
+```
+
+Open the local URL provided in your terminal to view the application.
 
 ### Run Tests
-bash
-npm run test:run
 
-### Project Structure
-Text
+Execute the automated test suite:
+
+```bash
+npm run test:run
+```
+
+The project currently includes **143 passing automated tests across 11 test files**, covering components, context providers, pages, and API services.
+
+## Project Structure
+
+```text
 src/
-├── components/     # Reusable UI components (Layout, Navbar, LoadingSpinner, ErrorMessage)
-├── pages/          # Route-level pages (Home, lists, details, NotFound)
-├── context/        # React Context (FavoritesContext)
-├── services/       # API service layer (dnd5eapi.co)
+├── components/     # Reusable UI components
+├── context/        # Shared application state
+│   ├── AuthContext.jsx
+│   ├── CampaignsContext.jsx
+│   └── FavoritesContext.jsx
+├── pages/          # Route-level pages
+│   ├── Campaigns.jsx
+│   ├── CampaignDetail.jsx
+│   ├── NoteEditor.jsx
+│   ├── Favorites.jsx
+│   └── ...
+├── services/       # API service layer
 └── ...
+```
 
-### Routes
-Route	Description
-/	Home
-/monsters	Monsters list
-/monsters/:index	Monster detail
-/spells	Spells list
-/spells/:index	Spell detail
-/equipment	Equipment list
-/equipment/:index	Equipment detail
-*	404 Not Found
+## Application Routes
 
-### API
-Uses the free [D&D 5e SRD API](https://www.dnd5eapi.co/):
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/monsters` | Browse monsters |
+| `/monsters/:index` | Monster details |
+| `/spells` | Browse spells |
+| `/spells/:index` | Spell details |
+| `/equipment` | Browse equipment |
+| `/equipment/:index` | Equipment details |
+| `/favorites` | View saved favorites |
+| `/campaigns` | Campaign library |
+| `/campaigns/:campaignId` | Campaign notebook |
+| `/campaigns/:campaignId/notes/:noteId` | Create and edit campaign notes |
+| `*` | 404 Not Found |
 
-Base URL: https://www.dnd5eapi.co/api
-No API key required
-Endpoints used: /monsters, /spells, /equipment (+ detail by index)
+## API
 
-### Design Patterns
-React Context + Custom Hook (useFavorites) for global favorites state
-Clear separation of concerns: UI components, pages, services, and context
-Container-style data fetching inside page components with presentational child components
+Dungeon Desk uses the free [D&D 5e SRD API](https://www.dnd5eapi.co/).
 
-### Testing
-Basic unit tests are included for:
+- **Base URL:** `https://www.dnd5eapi.co/api`
+- **Authentication:** No API key required.
+- **Endpoints:** Monsters, spells, equipment, and individual entries by index.
 
-LoadingSpinner component
-FavoritesContext (add/remove/toggle behavior)
-Run tests with:
+## Design Patterns
 
-bash
-npm run test:run
+- **Context API and custom hooks:** Shared state management through `FavoritesContext` and `CampaignsContext`.
+- **Separation of concerns:** UI components, route-level pages, context providers, and API services are organized independently.
+- **Reusable components:** Shared interface elements reduce duplication.
+- **Persistent client-side state:** localStorage keeps favorites, campaigns, and notes available between browser sessions.
+- **Debounced auto-save:** Campaign notes automatically save after the user stops typing.
 
-### Deployment
+## Current Limitations
+
+- No user authentication or protected routes.
+- Favorites, campaigns, and notes are stored locally in the browser and are not synchronized across devices.
+- Campaign data is not shared between users.
+
+### Build for Production
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+### Linting
+
+Run Oxlint to check the codebase for potential issues:
+
+```bash
+npm run lint
+```
+
+## Deployment
+
 The application is deployed on Vercel.
-Pushing to the main branch triggers a new production deployment.
 
-Known Limitations (Current Version)
-No user authentication yet
-No dedicated Favorites page (favorites can be toggled and counted)
-Limited test coverage (being expanded)
-No search/filtering on list pages yet
+Pushing changes to the main branch triggers a new production deployment.
 
-Future Plans
-Full Favorites page
-User authentication + protected routes
-Search and filtering
-Expanded test coverage + CI/CD
-Campaign notes feature
+## Author
 
-Author
 Judah Olson

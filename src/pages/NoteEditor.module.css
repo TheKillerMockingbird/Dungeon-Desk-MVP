@@ -1,0 +1,168 @@
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #d6ad59;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #e8c77b;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.campaignLabel {
+  margin: 0 0 0.4rem;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.header h1 {
+  margin: 0;
+  color: #e8c77b;
+  font-size: 2.3rem;
+}
+
+.saveStatus {
+  padding: 0.5rem 0.85rem;
+  color: #b8d8b8;
+  background: #263529;
+  border: 1px solid #3e6042;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.editor {
+  padding: 2rem;
+  background: #242424;
+  border: 1px solid #3d3d3d;
+  border-radius: 12px;
+}
+
+.titleSection,
+.contentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.titleSection {
+  margin-bottom: 1.75rem;
+}
+
+.titleSection label,
+.contentSection label {
+  color: #e8c77b;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.titleSection input {
+  padding: 1rem;
+  color: #f0f0f0;
+  background: #181818;
+  border: 1px solid #505050;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.titleSection input:focus,
+.contentSection textarea:focus {
+  outline: 2px solid #c49a45;
+  outline-offset: 2px;
+}
+
+.contentSection textarea {
+  width: 100%;
+  min-height: 450px;
+  padding: 1.25rem;
+  color: #e5e5e5;
+  background: #181818;
+  border: 1px solid #505050;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.contentSection textarea::placeholder,
+.titleSection input::placeholder {
+  color: #777;
+}
+
+.editorFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #444;
+}
+
+.editorFooter span {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.deleteButton {
+  padding: 0.75rem 1.1rem;
+  color: #e5a0a0;
+  background: transparent;
+  border: 1px solid #754444;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.deleteButton:hover {
+  background: #492727;
+  border-color: #b85b5b;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .editor {
+    padding: 1.25rem;
+  }
+
+  .contentSection textarea {
+    min-height: 350px;
+  }
+
+  .editorFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
